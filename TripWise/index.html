@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TripWise - Smart Travel Planner">
+  <title>TripWise — Smart Travel Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TripWise home"><span class="brand-mark">✦</span><span>tripwise<span class="brand-dot">.</span></span></a>
+    <form id="searchForm" class="global-search">
+      <span>⌕</span><input id="searchInput" type="search" placeholder="Search a city, country or destination..." autocomplete="off" aria-label="Search destinations">
+      <button type="submit">Search</button>
+    </form>
+    <div class="top-actions">
+      <button class="icon-button" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">☾</button>
+      <button class="button button-light" data-view="trips">My trips <span id="tripCount" class="count">0</span></button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="search"><span>⌕</span> Explore destinations</button>
+      <button class="nav-item" data-view="itinerary"><span>▤</span> Itinerary</button>
+      <button class="nav-item" data-view="trips"><span>▣</span> Saved trips</button>
+      <button class="nav-item" data-view="compare"><span>⇄</span> Compare places</button>
+      <div class="side-label side-label-lower">PREFERENCES</div>
+      <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      <div class="sidebar-tip"><div class="tip-icon">✈</div><strong>Your next adventure<br>starts here.</strong><p>Plan smarter. Travel better.</p></div>
+      <div class="side-footer">TRIPWISE • YOUR TRAVEL COMPANION</div>
+    </aside>
+
+    <main id="mainContent" class="main-content">
+      <section id="dashboardView" class="view">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR TRAVEL WORKSPACE</div><h1>Explore the world<span class="heading-period">.</span></h1><p class="muted">Plan your next journey with weather, budgets and itineraries in one place.</p></div>
+          <button class="button button-primary" id="newTripBtn">＋ Create a trip</button>
+        </div>
+        <div id="searchResults" class="search-results hidden"></div>
+        <section id="welcomePanel" class="welcome-panel">
+          <div class="welcome-copy"><span class="pill">✦ READY WHEN YOU ARE</span><h2>Where will your<br>next story begin?</h2><p>Search for a destination above to discover its weather, local time and travel details.</p><button class="button button-white" data-view="search">Explore destinations <span>↗</span></button></div>
+          <div class="welcome-art"><div class="sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div><div class="mountain mountain-back"></div><div class="mountain mountain-front"></div><div class="art-tag">THE WORLD IS YOURS</div></div>
+        </section>
+        <div id="destinationDashboard" class="hidden">
+          <div class="destination-title-row"><div><div class="eyebrow">DESTINATION OVERVIEW</div><h2 id="destinationName">Destination</h2><p id="destinationMeta" class="muted"></p></div><div class="title-actions"><button class="button button-light" id="refreshWeatherBtn">↻ Refresh data</button><button class="button button-primary" id="saveCurrentTripBtn">＋ Save as trip</button></div></div>
+          <div id="weatherLoading" class="notice hidden">Loading live weather information…</div>
+          <div id="weatherError" class="notice notice-error hidden"></div>
+          <div class="dashboard-grid">
+            <article class="panel current-weather-panel"><div class="panel-top"><span class="panel-label">CURRENT WEATHER</span><span class="live-dot">LIVE DATA</span></div><div class="current-weather"><div><div id="weatherEmoji" class="weather-emoji">☀</div><div id="weatherCondition" class="weather-condition">—</div></div><div><strong id="currentTemp" class="temperature">—°</strong><span id="feelsLike" class="muted small">Current temperature</span></div></div><div class="weather-stats"><div><span>Wind</span><strong id="windValue">—</strong></div><div><span>Humidity</span><strong id="humidityValue">—</strong></div><div><span>Rain chance</span><strong id="rainValue">—</strong></div></div><div class="sun-times"><span>☀ Sunrise <strong id="sunriseValue">—</strong></span><span>☾ Sunset <strong id="sunsetValue">—</strong></span></div></article>
+            <article class="panel destination-panel"><div class="panel-top"><span class="panel-label">DESTINATION DETAILS</span><span class="detail-icon">⌖</span></div><div class="detail-line"><span>Timezone</span><strong id="timezoneValue">—</strong></div><div class="detail-line"><span>Local time</span><strong id="localTimeValue">—</strong></div><div class="detail-line"><span>Coordinates</span><strong id="coordinatesValue">—</strong></div><div class="detail-line"><span>Population</span><strong id="populationValue">—</strong></div><div class="detail-line"><span>Country</span><strong id="countryValue">—</strong></div></article>
+          </div>
+          <section class="section-block"><div class="section-heading"><div><div class="eyebrow">PLAN AHEAD</div><h3>7-day forecast</h3></div><span class="muted small">Daily outlook</span></div><div id="forecastGrid" class="forecast-grid"></div></section>
+        </div>
+        <div class="section-heading lower-heading"><div><div class="eyebrow">YOUR PLANS</div><h3>Trip snapshot</h3></div><button class="text-button" data-view="trips">View all trips →</button></div>
+        <div id="tripSnapshot" class="trip-snapshot"></div>
+      </section>
+
+      <section id="searchView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">DISCOVER SOMEWHERE NEW</div><h1>Explore destinations<span class="heading-period">.</span></h1><p class="muted">Find a city and get its live weather and local details.</p></div></div>
+        <div class="explore-card"><div class="explore-icon">⌕</div><h2>Find your next destination</h2><p>Search for a city, then select the correct location from the results.</p><form id="searchFormSecondary" class="secondary-search"><input id="searchInputSecondary" type="search" placeholder="Try Paris, Tokyo, Bengaluru..." aria-label="Search a destination"><button class="button button-primary">Search destinations</button></form><div id="secondaryResults" class="result-list"></div></div>
+      </section>
+
+      <section id="itineraryView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">MAKE EVERY DAY COUNT</div><h1>Your itinerary<span class="heading-period">.</span></h1><p class="muted">Organise activities, timings and estimated costs.</p></div><button class="button button-primary" id="addActivityBtn">＋ Add activity</button></div>
+        <div id="activeTripBanner" class="active-trip-banner"></div>
+        <div class="filter-row"><label>Filter date <input type="date" id="dateFilter"></label><label>Category <select id="categoryFilter"><option value="all">All categories</option><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option></select></label><button class="button button-light" id="clearFiltersBtn">Clear filters</button></div>
+        <div id="itinerarySummary" class="stats-row"></div><div id="activityList" class="activity-list"></div>
+      </section>
+
+      <section id="tripsView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">ALL YOUR ADVENTURES</div><h1>Saved trips<span class="heading-period">.</span></h1><p class="muted">Your plans are saved in this browser and will be here when you return.</p></div><button class="button button-primary" id="createTripFromTrips">＋ New trip</button></div>
+        <div id="savedTripsGrid" class="saved-trips-grid"></div>
+      </section>
+
+      <section id="compareView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">MAKE THE RIGHT CHOICE</div><h1>Compare destinations<span class="heading-period">.</span></h1><p class="muted">Compare live weather and local details for two places.</p></div></div>
+        <div class="panel compare-form"><label>First destination<input id="compareOne" placeholder="e.g. Paris"></label><label>Second destination<input id="compareTwo" placeholder="e.g. London"></label><button class="button button-primary" id="compareBtn">Compare places ↗</button></div>
+        <div id="compareOutput"></div>
+      </section>
+
+      <section id="settingsView" class="view hidden">
+        <div class="page-heading"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings<span class="heading-period">.</span></h1><p class="muted">Manage your TripWise preferences.</p></div></div>
+        <div class="panel settings-panel"><div><h3>Appearance</h3><p class="muted">Choose a theme for your workspace.</p></div><button class="button button-light" id="settingsThemeBtn">Toggle light / dark theme</button></div>
+        <div class="panel settings-panel"><div><h3>Local data</h3><p class="muted">Your trips and activities are stored in this browser using LocalStorage.</p></div><button class="button button-danger" id="clearDataBtn">Delete all local data</button></div>
+        <p class="small muted settings-note">Weather data: Open-Meteo. Exchange rates: Frankfurter. Internet access is required for live API information.</p>
+      </section>
+    </main>
+  </div>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">TRIPWISE PLANNER</div><h2 id="modalTitle">Create a trip</h2></div><button class="icon-button" id="closeModalBtn" aria-label="Close">×</button></div>
+      <form id="tripForm" class="modal-form">
+        <label>Trip name<input id="tripName" required maxlength="60" placeholder="e.g. Summer in Paris"></label>
+        <label>Destination<input id="tripDestination" required placeholder="e.g. Paris, France"></label>
+        <div class="form-two"><label>Start date<input id="tripStart" type="date" required></label><label>End date<input id="tripEnd" type="date" required></label></div>
+        <label>Total budget<input id="tripBudget" type="number" min="0" step="0.01" placeholder="Enter budget in INR"></label>
+        <label>Notes<textarea id="tripNotes" rows="3" placeholder="Anything to remember?"></textarea></label>
+        <p id="tripFormError" class="form-error"></p><div class="modal-actions"><button type="button" class="button button-light" id="cancelTripBtn">Cancel</button><button class="button button-primary">Save trip</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div id="activityBackdrop" class="modal-backdrop hidden">
+    <section class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="activityModalTitle">
+      <div class="modal-heading"><div><div class="eyebrow">PLAN YOUR DAY</div><h2 id="activityModalTitle">Add an activity</h2></div><button class="icon-button" id="closeActivityModalBtn" aria-label="Close">×</button></div>
+      <form id="activityForm" class="modal-form">
+        <label>Activity title<input id="activityTitle" required placeholder="e.g. Visit the Eiffel Tower"></label>
+        <label>Location<input id="activityLocation" required placeholder="Where will it happen?"></label>
+        <div class="form-two"><label>Date<input id="activityDate" type="date" required></label><label>Category<select id="activityCategory"><option>Sightseeing</option><option>Food</option><option>Shopping</option><option>Adventure</option><option>Transport</option><option>Hotel</option><option>Other</option></select></label></div>
+        <div class="form-two"><label>Start time<input id="activityStart" type="time" required></label><label>End time<input id="activityEnd" type="time" required></label></div>
+        <label>Estimated cost (INR)<input id="activityCost" type="number" min="0" step="0.01" value="0"></label>
+        <label>Notes<textarea id="activityNotes" rows="2" placeholder="Extra details (optional)"></textarea></label>
+        <p id="activityFormError" class="form-error"></p><div class="modal-actions"><button type="button" class="button button-light" id="cancelActivityBtn">Cancel</button><button class="button button-primary">Save activity</button></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
